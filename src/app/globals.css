@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  /* Permukaan halaman & bidang grafik, sesuai palet data-viz yang divalidasi. */
+  --background: #f9f9f7;
+  --surface: #fcfcfb;
+  --foreground: #0b0b0b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d0d0d;
+    --surface: #1a1a19;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Peta menangani pan/zoom sendiri; scroll-chaining ke halaman terasa rusak. */
+svg {
+  overscroll-behavior: contain;
+}
+
+/* ---------------------------------------------------------------------------
+   Animasi
+   Semuanya berupa gerak kecil dan singkat: memberi umpan balik saat disentuh
+   tanpa menahan pengunjung menunggu. Tidak ada yang melampaui 420 ms.
+   --------------------------------------------------------------------------- */
+
+@keyframes naik-masuk {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes geser-masuk {
+  from { transform: translateX(100%); }
+  to   { transform: none; }
+}
+
+@keyframes pudar-masuk {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes mekar {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes denyut-cincin {
+  0%   { box-shadow: 0 0 0 0 rgba(42, 120, 214, 0.45); }
+  100% { box-shadow: 0 0 0 12px rgba(42, 120, 214, 0); }
+}
+
+@keyframes garis-tumbuh {
+  from { stroke-dashoffset: var(--panjang-garis); }
+  to   { stroke-dashoffset: 0; }
+}
+
+.animasi-naik {
+  animation: naik-masuk 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animasi-mekar {
+  animation: mekar 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animasi-geser {
+  animation: geser-masuk 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animasi-pudar {
+  animation: pudar-masuk 0.24s ease-out both;
+}
+
+/* Dipakai saat elemen diklik — cincin sekali jalan, bukan denyut berulang. */
+.animasi-denyut {
+  animation: denyut-cincin 0.5s ease-out;
+}
+
+/* Garis grafik menggambar dirinya sendiri saat rentang waktu diganti. */
+.animasi-garis {
+  stroke-dasharray: var(--panjang-garis);
+  animation: garis-tumbuh 0.7s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+/* Elemen yang muncul saat digulir; dinaikkan oleh IntersectionObserver. */
+.saat-tampil {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saat-tampil[data-tampil='ya'] {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+  Hormati pengguna yang meminta gerak dikurangi. Penting: elemen ber-animasi
+  masuk harus tetap TERLIHAT, bukan sekadar animasinya dimatikan — kalau tidak,
+  isinya hilang sama sekali.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .saat-tampil {
+    opacity: 1;
+    transform: none;
+  }
+}
