@@ -156,8 +156,10 @@ async function main() {
     seri,
   };
 
+  // Ditulis rapat: berkas generate yang ikut dibundel, indentasinya menggandakan
+  // ukuran tanpa manfaat karena tidak pernah dibaca atau disunting tangan.
   await fs.mkdir(path.dirname(OUT), { recursive: true });
-  await fs.writeFile(OUT, `${JSON.stringify(payload, null, 2)}\n`);
+  await fs.writeFile(OUT, `${JSON.stringify(payload)}\n`);
   process.stdout.write(
     `\nSelesai: ${Object.keys(seri).length} komoditas tersimpan${gagal ? `, ${gagal} gagal` : ''} -> ${path.relative(process.cwd(), OUT)}\n`,
   );

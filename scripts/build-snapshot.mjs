@@ -76,8 +76,10 @@ async function main() {
     ringkasan: { tanggal, tanggalPembanding: pembanding, items },
   };
 
+  // Ditulis rapat, bukan ber-indentasi: berkas ini dibundel ke klien dan tidak
+  // pernah disunting tangan, jadi indentasi hanya menambah berat percuma.
   await fs.mkdir(path.dirname(OUT), { recursive: true });
-  await fs.writeFile(OUT, `${JSON.stringify(payload, null, 2)}\n`);
+  await fs.writeFile(OUT, `${JSON.stringify(payload)}\n`);
   process.stdout.write(`Selesai: ${items.length} komoditas tersimpan ke ${path.relative(process.cwd(), OUT)}\n`);
 }
 
