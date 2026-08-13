@@ -6,6 +6,7 @@ import DetailProvider from '@/components/DetailProvider';
 import JudulSeksi from '@/components/JudulSeksi';
 import Leaderboard from '@/components/Leaderboard';
 import Logo from '@/components/Logo';
+import PelakuSection from '@/components/PelakuSection';
 import PetaSection from '@/components/PetaSection';
 import SaatTampil from '@/components/SaatTampil';
 import TabelHarga from '@/components/TabelHarga';
@@ -26,6 +27,7 @@ const TAUTAN_NAV = [
   ['#belanja', 'Belanja'],
   ['#peta', 'Peta'],
   ['#olahan', 'Produk olahan'],
+  ['#pelaku', 'Pelaku'],
   ['#tabel', 'Semua harga'],
 ] as const;
 
@@ -203,9 +205,22 @@ export default async function Beranda() {
         </SaatTampil>
 
         <SaatTampil>
-          <section id="tabel" className="scroll-mt-20">
+          <section id="pelaku" className="scroll-mt-20">
             <JudulSeksi
               nomor="06"
+              judul="Siapa yang menggerakkan rantai pangan"
+              keterangan="Perusahaan, BUMN, dan lembaga pemerintah yang menentukan pasokan dan harga di rak toko — beserta ukuran perannya, lengkap dengan sumber dan tahunnya."
+            />
+            <div className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
+              <PelakuSection />
+            </div>
+          </section>
+        </SaatTampil>
+
+        <SaatTampil>
+          <section id="tabel" className="scroll-mt-20">
+            <JudulSeksi
+              nomor="07"
               judul="Semua komoditas terpantau"
               keterangan={`${ringkasan.items.length} komoditas pangan dengan harga nasional tertimbang. Cari, saring per kelompok, atau urutkan untuk menemukan pergerakan paling tajam.`}
             />

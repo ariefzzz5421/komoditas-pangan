@@ -103,17 +103,38 @@ Komoditas yang harganya tidak terdata di SP2KP hari itu (nilainya 0, bukan grati
 dikeluarkan dari peringkat belanja dan disebut namanya satu per satu, tapi tetap
 muncul di tab volume konsumsi.
 
-### 4. Produk turunan — data rujukan, bukan statistik
+### 4. Produk turunan & merek pasar — data rujukan
 
 `src/data/turunan.ts` memetakan 18 komoditas ke produk jadinya setelah diolah,
-dikelompokkan jadi pangan, bumbu, produk industri, pakan, dan energi. Ini rantai
-agroindustri yang sudah mapan, bukan angka.
+dikelompokkan jadi pangan, bumbu, produk industri, pakan, dan energi — lengkap
+dengan **merek yang benar-benar beredar di pasar** (Bimoli, Sunco, Sania, Filma,
+Indomie, Mie Sedaap, Segitiga Biru, Bango, ABC, Gulaku, Ultra Milk, Fiesta, …).
 
-Sengaja **tanpa angka produksi atau pangsa pasar per produk**: data seperti itu
-butuh sumber statistik tersendiri, dan menaruh angka tanpa sumber akan merusak
-bagian lain situs ini yang seluruhnya bisa dilacak asalnya.
+Aturannya: merek hanya dicantumkan bila **nama dan perusahaan pemiliknya
+sama-sama terverifikasi**. Merek terkenal yang kepemilikannya tidak sempat
+diperiksa sengaja tidak dimasukkan — lebih baik daftarnya pendek tapi benar.
 
-### 5. Produksi — tahunan, dikurasi manual
+Rantai pengolahannya sendiri **tanpa angka produksi per produk**: data seperti
+itu butuh sumber statistik tersendiri.
+
+### 5. Pelaku rantai pangan — perusahaan & pemerintah
+
+`src/data/pelaku.ts` memuat 19 pelaku: 12 perusahaan swasta, 3 BUMN, dan 4
+lembaga pemerintah, masing-masing dengan ukuran dampak yang bisa dikutip.
+
+Contoh: Wilmar 29,5% pangsa minyak goreng (GIMNI), Indofood 71,2% mi instan
+segmen bungkus (2024) dan 51% terigu lewat Bogasari, Charoen Pokphand 41% DOC,
+Bulog 5,2 juta ton stok beras nasional (Juli 2026), Bapanas 7,7 juta ton CBP
+disalurkan 2023–2025, Kemendag memantau 514 kab/kota lewat SP2KP.
+
+Dua hal yang dijaga berkas ini:
+
+- **Setiap angka membawa tahun dan sumbernya**, karena pangsa pasar dari asosiasi
+  industri dan riset pasar bukan statistik resmi dan tanggal rilisnya berbeda-beda.
+- Pelaku yang jelas besar tapi angkanya tidak ketemu ditulis **tanpa angka**, dan
+  UI menyatakan itu terang-terangan — bukan ditaksir sendiri.
+
+### 6. Produksi — tahunan, dikurasi manual
 
 Statistik produksi hanya terbit setahun sekali dan BPS tidak menyediakan API
 terbuka tanpa kunci, jadi angkanya dikurasi di `src/data/produksi.ts`. Aturan
@@ -155,7 +176,8 @@ src/
   data/
     produksi.ts           # dataset produksi terkurasi + sumbernya
     konsumsi.ts           # konsumsi per kapita + padanan harga per komoditas
-    turunan.ts            # produk jadi tiap komoditas setelah diolah
+    turunan.ts            # produk jadi tiap komoditas + merek pasar
+    pelaku.ts             # perusahaan, BUMN, lembaga pemerintah + dampaknya
     commodity-meta.ts     # pemetaan varian -> ikon & kelompok
     snapshot.json         # dibuat otomatis; jangan disunting manual
     riwayat-panjang.json  # dibuat otomatis; riwayat bulanan PIHPS
@@ -206,3 +228,7 @@ mata deutan, jadi warna tidak pernah jadi satu-satunya penanda.
 - Nilai belanja bahan pokok adalah taksiran (konsumsi × harga), bukan angka
   penjualan. Data penjualan ritel Indonesia tidak terbuka untuk publik.
 - Daftar produk turunan bersifat rujukan dan tidak memuat angka produksi.
+- Pangsa pasar perusahaan berasal dari asosiasi industri dan riset pasar, bukan
+  statistik resmi pemerintah, dengan tahun rilis yang berbeda-beda.
+- Daftar pelaku tidak lengkap: hanya yang ukuran dampaknya bisa dikutip dari
+  sumber terbuka. Merek hanya dicantumkan bila pemiliknya terverifikasi.
