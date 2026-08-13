@@ -93,6 +93,19 @@ export default function TurunanSection() {
                         {p.catatan}
                       </span>
                     ) : null}
+                    {p.merek?.length ? (
+                      <span className="mt-1 flex flex-wrap gap-1">
+                        {p.merek.map((m) => (
+                          <span
+                            key={m.nama}
+                            title={`${m.nama} — ${m.perusahaan}`}
+                            className="rounded bg-neutral-100 px-1.5 py-0.5 text-[11px] font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                          >
+                            {m.nama}
+                          </span>
+                        ))}
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -102,10 +115,11 @@ export default function TurunanSection() {
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
-        Daftar ini bersifat rujukan — rantai pengolahan agroindustri yang sudah mapan, bukan statistik.
-        Sengaja tanpa angka produksi atau pangsa pasar per produk: data seperti itu butuh sumber
-        tersendiri, dan menaruh angka tanpa sumber akan merusak bagian lain situs ini yang seluruhnya
-        bisa dilacak asalnya.
+        Kotak abu di bawah nama produk adalah merek yang beredar di pasar Indonesia — arahkan kursor
+        untuk melihat perusahaan pemiliknya. Merek hanya dicantumkan bila nama dan pemiliknya
+        sama-sama terverifikasi, jadi daftarnya sengaja pendek tapi benar; produk tanpa kotak merek
+        bukan berarti tidak ada mereknya. Rantai pengolahannya sendiri bersifat rujukan, tanpa angka
+        produksi per produk.
       </p>
     </div>
   );
