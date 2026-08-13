@@ -1,4 +1,5 @@
 import BapokGrid from '@/components/BapokGrid';
+import BelanjaSection from '@/components/BelanjaSection';
 import CommodityIcon from '@/components/CommodityIcon';
 import Delta from '@/components/Delta';
 import DetailProvider from '@/components/DetailProvider';
@@ -8,10 +9,12 @@ import Logo from '@/components/Logo';
 import PetaSection from '@/components/PetaSection';
 import SaatTampil from '@/components/SaatTampil';
 import TabelHarga from '@/components/TabelHarga';
+import TurunanSection from '@/components/TurunanSection';
 import { ambilRingkasanHarga } from '@/lib/sp2kp';
 import { daftarBapok } from '@/lib/bapok';
 import { formatRupiah, formatTanggal, formatTon } from '@/lib/format';
 import { TAHUN_PRODUKSI, TOP_10 } from '@/data/produksi';
+import { TAHUN_KONSUMSI } from '@/data/konsumsi';
 import type { HargaKomoditas } from '@/lib/types';
 
 /** Halaman dibangun ulang tiap jam; harga SP2KP diperbarui harian. */
@@ -19,8 +22,10 @@ export const revalidate = 3600;
 
 const TAUTAN_NAV = [
   ['#bahan-pokok', 'Bahan pokok'],
-  ['#produksi', 'Peringkat'],
+  ['#produksi', 'Produksi'],
+  ['#belanja', 'Belanja'],
   ['#peta', 'Peta'],
+  ['#olahan', 'Produk olahan'],
   ['#tabel', 'Semua harga'],
 ] as const;
 
@@ -153,9 +158,28 @@ export default async function Beranda() {
         </SaatTampil>
 
         <SaatTampil>
-          <section id="peta" className="scroll-mt-20">
+          <section id="belanja" className="scroll-mt-20">
             <JudulSeksi
               nomor="03"
+              judul="Bahan pokok yang paling banyak dibeli"
+              keterangan={
+                <>
+                  Peringkat belanja pangan rumah tangga, dihitung dari konsumsi per kapita resmi{' '}
+                  {TAHUN_KONSUMSI} dikalikan harga hari ini — jadi angkanya ikut bergerak setiap harga
+                  berubah.
+                </>
+              }
+            />
+            <div className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
+              <BelanjaSection items={ringkasan.items} />
+            </div>
+          </section>
+        </SaatTampil>
+
+        <SaatTampil>
+          <section id="peta" className="scroll-mt-20">
+            <JudulSeksi
+              nomor="04"
               judul="Peta sebaran 38 provinsi"
               keterangan="Dua lapisan: harga komoditas per provinsi hari ini, dan daerah asal produksinya. Geser untuk memindahkan peta, gulir untuk memperbesar, klik provinsi untuk mengunci."
             />
@@ -166,9 +190,22 @@ export default async function Beranda() {
         </SaatTampil>
 
         <SaatTampil>
+          <section id="olahan" className="scroll-mt-20">
+            <JudulSeksi
+              nomor="05"
+              judul="Dari komoditas jadi produk di rak toko"
+              keterangan="Sekarung komoditas jarang sampai ke konsumen dalam bentuk aslinya. Pilih komoditas untuk melihat produk jadi yang lahir setelah diolah — pangan, bumbu, produk industri, pakan, sampai bahan bakar."
+            />
+            <div className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
+              <TurunanSection />
+            </div>
+          </section>
+        </SaatTampil>
+
+        <SaatTampil>
           <section id="tabel" className="scroll-mt-20">
             <JudulSeksi
-              nomor="04"
+              nomor="06"
               judul="Semua komoditas terpantau"
               keterangan={`${ringkasan.items.length} komoditas pangan dengan harga nasional tertimbang. Cari, saring per kelompok, atau urutkan untuk menemukan pergerakan paling tajam.`}
             />

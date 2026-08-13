@@ -85,7 +85,35 @@ Komoditas yang tidak ada di PIHPS — Beras SPHP Bulog, Minyakita, Tepung Terigu
 Kedelai Impor — tombol 5/10 tahunnya diredupkan dengan keterangan sebabnya,
 bukan menampilkan grafik kosong tanpa penjelasan.
 
-### 3. Produksi — tahunan, dikurasi manual
+### 3. Belanja bahan pokok — konsumsi resmi × harga live
+
+Peringkat "bahan pokok yang paling banyak dibeli" berdiri di atas **konsumsi per
+kapita** Badan Pangan Nasional 2024 (turunan Susenas BPS), bukan data penjualan.
+
+> **Kenapa bukan data penjualan.** Angka penjualan ritel bahan pokok Indonesia
+> tidak terbuka untuk publik — yang tersedia hanya riset pasar berbayar. Konsumsi
+> per kapita adalah ukuran resmi terdekat, dan sumbernya bisa diperiksa siapa saja.
+
+Nilai belanjanya dihitung di aplikasi: `konsumsi per kapita × harga HNT hari ini`.
+Itu **taksiran turunan**, bukan angka resmi — rumusnya ditulis apa adanya di bawah
+tabel, dan angkanya ikut bergerak setiap harga berubah. Volume nasional memakai
+penduduk SUPAS 2025 BPS (284,67 juta).
+
+Komoditas yang harganya tidak terdata di SP2KP hari itu (nilainya 0, bukan gratis)
+dikeluarkan dari peringkat belanja dan disebut namanya satu per satu, tapi tetap
+muncul di tab volume konsumsi.
+
+### 4. Produk turunan — data rujukan, bukan statistik
+
+`src/data/turunan.ts` memetakan 18 komoditas ke produk jadinya setelah diolah,
+dikelompokkan jadi pangan, bumbu, produk industri, pakan, dan energi. Ini rantai
+agroindustri yang sudah mapan, bukan angka.
+
+Sengaja **tanpa angka produksi atau pangsa pasar per produk**: data seperti itu
+butuh sumber statistik tersendiri, dan menaruh angka tanpa sumber akan merusak
+bagian lain situs ini yang seluruhnya bisa dilacak asalnya.
+
+### 5. Produksi — tahunan, dikurasi manual
 
 Statistik produksi hanya terbit setahun sekali dan BPS tidak menyediakan API
 terbuka tanpa kunci, jadi angkanya dikurasi di `src/data/produksi.ts`. Aturan
@@ -126,6 +154,8 @@ src/
     format.ts             # format rupiah, ton, tanggal Indonesia
   data/
     produksi.ts           # dataset produksi terkurasi + sumbernya
+    konsumsi.ts           # konsumsi per kapita + padanan harga per komoditas
+    turunan.ts            # produk jadi tiap komoditas setelah diolah
     commodity-meta.ts     # pemetaan varian -> ikon & kelompok
     snapshot.json         # dibuat otomatis; jangan disunting manual
     riwayat-panjang.json  # dibuat otomatis; riwayat bulanan PIHPS
@@ -173,3 +203,6 @@ mata deutan, jadi warna tidak pernah jadi satu-satunya penanda.
 - Sebaran produksi per provinsi belum lengkap untuk semua komoditas; cakupannya
   ditampilkan apa adanya ("N dari 38 provinsi terverifikasi").
 - Harga adalah agregat nasional/provinsi, bukan harga di pasar tertentu.
+- Nilai belanja bahan pokok adalah taksiran (konsumsi × harga), bukan angka
+  penjualan. Data penjualan ritel Indonesia tidak terbuka untuk publik.
+- Daftar produk turunan bersifat rujukan dan tidak memuat angka produksi.

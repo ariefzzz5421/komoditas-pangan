@@ -6,6 +6,7 @@ import Delta from './Delta';
 import TrendChart from './TrendChart';
 import AngkaBerjalan from './AngkaBerjalan';
 import { formatBulan, formatPersen, formatRupiah, formatTanggal } from '@/lib/format';
+import { LABEL_KATEGORI, cariRantai } from '@/data/turunan';
 import type { HargaKomoditas, ReferensiHarga, RiwayatHarga } from '@/lib/types';
 
 type Muatan = RiwayatHarga & { referensi: ReferensiHarga; adaRiwayatPanjang: boolean };
@@ -72,6 +73,7 @@ export default function KomoditasDetail({
   if (!item) return null;
 
   const acuan = data?.referensi?.nasional ?? null;
+  const rantai = cariRantai(item.variantId);
   const bulanan = data?.granularitas === 'bulanan';
   const perubahan = data?.perubahan ?? null;
   const labelWaktu = bulanan ? formatBulan : formatTanggal;
@@ -269,6 +271,29 @@ export default function KomoditasDetail({
               </p>
             ) : null}
           </div>
+
+          {rantai ? (
+            <div>
+              <h3 className="mb-1 text-sm font-semibold text-neutral-800 dark:text-neutral-100">
+                Diolah jadi apa saja
+              </h3>
+              <p className="mb-2.5 text-xs text-neutral-500 dark:text-neutral-400">
+                Dari {rantai.bahanMentah}, {rantai.komoditas.toLowerCase()} berubah menjadi{' '}
+                {rantai.produk.length} produk turunan.
+              </p>
+              <ul className="flex flex-wrap gap-1.5">
+                {rantai.produk.map((p) => (
+                  <li
+                    key={p.nama}
+                    title={`${LABEL_KATEGORI[p.kategori]}${p.catatan ? ` — ${p.catatan}` : ''}`}
+                    className="rounded-lg bg-neutral-100 px-2.5 py-1.5 text-xs font-medium text-neutral-700 transition-transform duration-150 hover:scale-105 dark:bg-neutral-800 dark:text-neutral-200"
+                  >
+                    {p.nama}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           {data?.titik.length ? (
             <details className="rounded-xl border border-neutral-200 dark:border-neutral-800">
