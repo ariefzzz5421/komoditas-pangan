@@ -202,8 +202,20 @@ Indonesia melintang di khatulistiwa sehingga proyeksi ekuirektangular polos suda
 cukup akurat (distorsi di bawah 2% pada lintang terjauh).
 
 **Logo** menggabungkan dua hal yang dilacak situs ini: tiga batang menanjak
-(bahasa visual grafik harga) dengan bulir padi tumbuh dari batang tertinggi.
-Digambar tebal di kanvas 32×32 supaya tetap terbaca sebagai favicon 16 px.
+berujung bulat — bentuk kapsulnya mengingatkan pada bulir padi sekaligus terbaca
+sebagai grafik harga — dengan batang tertinggi berwarna emas panen yang
+menumbuhkan daun. Digambar tebal di kanvas 32×32 supaya tetap terbaca sebagai
+favicon 16 px, dengan garis tren tipis menghubungkan puncak batang.
+
+**Logo perusahaan tidak dibundel.** Logo Indofood, Unilever, Nestlé, Wilmar,
+Bulog dan lainnya adalah merek dagang terdaftar, dan situs ini tidak berafiliasi
+dengan mereka — menaruh berkasnya ke repo publik akan memindahkan risiko hukum
+ke pemilik situs. Yang dipakai adalah monogram buatan sendiri: inisial di atas
+warna yang diturunkan dari nama (bukan dari warna merek asli), sehingga seluruh
+kartu terlihat satu keluarga tanpa meniru identitas siapa pun.
+
+Kalau Anda punya hak pakainya, isi `logoFile` pada entri di `src/data/pelaku.ts`
+dan taruh berkasnya di `public/logo/` — `CompanyLogo` otomatis memakainya.
 
 **Animasi** semuanya di bawah 420 ms dan punya alasan: kartu masuk berurutan
 untuk mengarahkan pandangan, batang leaderboard tumbuh dari nol untuk menegaskan
@@ -211,6 +223,17 @@ bahwa panjangnya yang dibandingkan, garis grafik menggambar dirinya sendiri saat
 rentang diganti, dan angka besar menghitung naik agar mata tertarik ke nilai yang
 baru berubah. Semuanya menghormati `prefers-reduced-motion` — dan elemen yang
 beranimasi masuk tetap **terlihat** saat gerak dimatikan, bukan ikut hilang.
+
+Pemunculan saat digulir (`SaatTampil`) punya dua jaring pengaman supaya isi tidak
+pernah tersembunyi permanen: blok `<noscript>` di layout mengembalikan opacity
+bila JavaScript mati, dan penghitung waktu 1,5 detik memunculkan paksa bila
+IntersectionObserver tak kunjung memicu.
+
+**Tata letak** memakai satu pembungkus `Seksi` untuk semua bagian, sehingga jarak
+vertikalnya dijamin seragam 64 px — sebelumnya sebagian seksi dibungkus dan
+sebagian tidak, menghasilkan jarak 48–80 px. Isi yang sudah berupa kumpulan kartu
+dirender tanpa panel berbingkai (`panel={false}`) agar tidak muncul kotak di dalam
+kotak.
 
 **Warna** mengikuti palet data-viz yang sudah divalidasi: sekuensial satu warna
 untuk magnitudo (volume produksi), divergen biru↔merah dengan titik tengah abu

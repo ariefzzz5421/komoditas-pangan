@@ -3,12 +3,11 @@ import BelanjaSection from '@/components/BelanjaSection';
 import CommodityIcon from '@/components/CommodityIcon';
 import Delta from '@/components/Delta';
 import DetailProvider from '@/components/DetailProvider';
-import JudulSeksi from '@/components/JudulSeksi';
 import Leaderboard from '@/components/Leaderboard';
 import Logo from '@/components/Logo';
 import PelakuSection from '@/components/PelakuSection';
 import PetaSection from '@/components/PetaSection';
-import SaatTampil from '@/components/SaatTampil';
+import Seksi from '@/components/Seksi';
 import TabelHarga from '@/components/TabelHarga';
 import TurunanSection from '@/components/TurunanSection';
 import { ambilRingkasanHarga } from '@/lib/sp2kp';
@@ -64,12 +63,12 @@ export default async function Beranda() {
               Pemantau harga &amp; produksi pangan Indonesia
             </p>
           </div>
-          <nav className="ml-auto hidden items-center gap-1 text-sm md:flex">
+          <nav className="ml-auto hidden items-center gap-0.5 text-sm lg:flex">
             {TAUTAN_NAV.map(([href, label]) => (
               <a
                 key={href}
                 href={href}
-                className="rounded-md px-3 py-1.5 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
+                className="rounded-md px-2.5 py-1.5 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
               >
                 {label}
               </a>
@@ -131,102 +130,83 @@ export default async function Beranda() {
           </dl>
         </section>
 
-        <section id="bahan-pokok" className="scroll-mt-20">
-          <JudulSeksi
-            nomor="01"
-            judul="Harga bahan pokok hari ini"
-            keterangan="Barang kebutuhan pokok yang dipantau resmi Kementerian Perdagangan. Klik kartu untuk membuka riwayat harganya."
-          />
+        <Seksi
+          id="bahan-pokok"
+          nomor="01"
+          judul="Harga bahan pokok hari ini"
+          keterangan="Barang kebutuhan pokok yang dipantau resmi Kementerian Perdagangan. Klik kartu untuk membuka riwayat harganya."
+          panel={false}
+        >
           <BapokGrid items={bapok} />
-        </section>
+        </Seksi>
 
-        <SaatTampil>
-          <section id="produksi" className="scroll-mt-20">
-            <JudulSeksi
-              nomor="02"
-              judul="Sepuluh komoditas dengan volume terbesar"
-              keterangan={
-                <>
-                  Peringkat menurut volume produksi nasional {TAHUN_PRODUKSI} — komoditas yang paling
-                  banyak dihasilkan dan diperdagangkan di Indonesia. Statistik produksi terbit tahunan,
-                  berbeda dengan harga di atas yang bergerak harian.
-                </>
-              }
-            />
-            <div className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-2 dark:border-neutral-800 dark:bg-neutral-900 sm:p-4">
-              <Leaderboard />
-            </div>
-          </section>
-        </SaatTampil>
+        <Seksi
+          id="produksi"
+          nomor="02"
+          judul="Sepuluh komoditas dengan volume terbesar"
+          keterangan={
+            <>
+              Peringkat menurut volume produksi nasional {TAHUN_PRODUKSI} — komoditas yang paling banyak
+              dihasilkan dan diperdagangkan di Indonesia. Statistik produksi terbit tahunan, berbeda
+              dengan harga di atas yang bergerak harian.
+            </>
+          }
+        >
+          <Leaderboard />
+        </Seksi>
 
-        <SaatTampil>
-          <section id="belanja" className="scroll-mt-20">
-            <JudulSeksi
-              nomor="03"
-              judul="Bahan pokok yang paling banyak dibeli"
-              keterangan={
-                <>
-                  Peringkat belanja pangan rumah tangga, dihitung dari konsumsi per kapita resmi{' '}
-                  {TAHUN_KONSUMSI} dikalikan harga hari ini — jadi angkanya ikut bergerak setiap harga
-                  berubah.
-                </>
-              }
-            />
-            <div className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
-              <BelanjaSection items={ringkasan.items} />
-            </div>
-          </section>
-        </SaatTampil>
+        <Seksi
+          id="belanja"
+          nomor="03"
+          judul="Bahan pokok yang paling banyak dibeli"
+          keterangan={
+            <>
+              Peringkat belanja pangan rumah tangga, dihitung dari konsumsi per kapita resmi{' '}
+              {TAHUN_KONSUMSI} dikalikan harga hari ini — jadi angkanya ikut bergerak setiap harga
+              berubah.
+            </>
+          }
+        >
+          <BelanjaSection items={ringkasan.items} />
+        </Seksi>
 
-        <SaatTampil>
-          <section id="peta" className="scroll-mt-20">
-            <JudulSeksi
-              nomor="04"
-              judul="Peta sebaran 38 provinsi"
-              keterangan="Dua lapisan: harga komoditas per provinsi hari ini, dan daerah asal produksinya. Geser untuk memindahkan peta, gulir untuk memperbesar, klik provinsi untuk mengunci."
-            />
-            <div className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
-              <PetaSection bapok={bapok} />
-            </div>
-          </section>
-        </SaatTampil>
+        <Seksi
+          id="peta"
+          nomor="04"
+          judul="Peta sebaran 38 provinsi"
+          keterangan="Dua lapisan: harga komoditas per provinsi hari ini, dan daerah asal produksinya. Geser untuk memindahkan peta, gulir untuk memperbesar, klik provinsi untuk mengunci."
+        >
+          <PetaSection bapok={bapok} />
+        </Seksi>
 
-        <SaatTampil>
-          <section id="olahan" className="scroll-mt-20">
-            <JudulSeksi
-              nomor="05"
-              judul="Dari komoditas jadi produk di rak toko"
-              keterangan="Sekarung komoditas jarang sampai ke konsumen dalam bentuk aslinya. Pilih komoditas untuk melihat produk jadi yang lahir setelah diolah — pangan, bumbu, produk industri, pakan, sampai bahan bakar."
-            />
-            <div className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
-              <TurunanSection />
-            </div>
-          </section>
-        </SaatTampil>
+        <Seksi
+          id="olahan"
+          nomor="05"
+          judul="Dari komoditas jadi produk di rak toko"
+          keterangan="Sekarung komoditas jarang sampai ke konsumen dalam bentuk aslinya. Pilih komoditas untuk melihat produk jadi yang lahir setelah diolah, lengkap dengan merek yang beredar di pasar."
+        >
+          <TurunanSection />
+        </Seksi>
 
-        <SaatTampil>
-          <section id="pelaku" className="scroll-mt-20">
-            <JudulSeksi
-              nomor="06"
-              judul="Siapa yang menggerakkan rantai pangan"
-              keterangan="Perusahaan, BUMN, dan lembaga pemerintah yang menentukan pasokan dan harga di rak toko — beserta ukuran perannya, lengkap dengan sumber dan tahunnya."
-            />
-            <div className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
-              <PelakuSection />
-            </div>
-          </section>
-        </SaatTampil>
+        <Seksi
+          id="pelaku"
+          nomor="06"
+          judul="Siapa yang menggerakkan rantai pangan"
+          keterangan="Perusahaan, BUMN, dan lembaga pemerintah yang menentukan pasokan dan harga di rak toko — beserta ukuran perannya, lengkap dengan sumber dan tahunnya."
+          panel={false}
+        >
+          <PelakuSection />
+        </Seksi>
 
-        <SaatTampil>
-          <section id="tabel" className="scroll-mt-20">
-            <JudulSeksi
-              nomor="07"
-              judul="Semua komoditas terpantau"
-              keterangan={`${ringkasan.items.length} komoditas pangan dengan harga nasional tertimbang. Cari, saring per kelompok, atau urutkan untuk menemukan pergerakan paling tajam.`}
-            />
-            <TabelHarga items={ringkasan.items} />
-          </section>
-        </SaatTampil>
+        <Seksi
+          id="tabel"
+          nomor="07"
+          judul="Semua komoditas terpantau"
+          keterangan={`${ringkasan.items.length} komoditas pangan dengan harga nasional tertimbang. Cari, saring per kelompok, atau urutkan untuk menemukan pergerakan paling tajam.`}
+          panel={false}
+        >
+          <TabelHarga items={ringkasan.items} />
+        </Seksi>
 
         <section className="rounded-2xl border border-neutral-200 bg-[var(--surface)] p-5 text-sm leading-relaxed text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 sm:p-6">
           <h2 className="text-base font-semibold text-neutral-900 dark:text-white">Tentang data ini</h2>
@@ -265,11 +245,11 @@ export default async function Beranda() {
             </div>
           </div>
 
-          <details className="mt-5 rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <details className="mt-5 rounded-xl bg-neutral-50 dark:bg-neutral-800/40">
             <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-neutral-800 dark:text-neutral-100">
               Rujukan sumber produksi per komoditas
             </summary>
-            <ul className="space-y-2 border-t border-neutral-200 px-4 py-3 text-xs dark:border-neutral-800">
+            <ul className="space-y-2 px-4 pb-3 text-xs">
               {TOP_10.map((k) => (
                 <li key={k.id}>
                   <a
@@ -299,7 +279,8 @@ export default async function Beranda() {
           Kementerian Pertanian RI
         </p>
         <p className="mt-1">
-          Bukan situs resmi pemerintah. Untuk keperluan resmi, rujuk langsung ke sumber aslinya.
+          Bukan situs resmi pemerintah dan tidak berafiliasi dengan perusahaan mana pun yang disebut di
+          sini. Untuk keperluan resmi, rujuk langsung ke sumber aslinya.
         </p>
       </footer>
     </DetailProvider>
