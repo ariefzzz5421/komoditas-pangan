@@ -31,6 +31,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" className={`${geistSans.variable} h-full antialiased`}>
+      <head>
+        {/* Pemunculan saat digulir digerakkan JavaScript. Tanpa ini, isi seksi
+            tetap tersembunyi bagi pengunjung yang mematikan JavaScript. */}
+        <noscript>
+          <style>{`.saat-tampil{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
+      </head>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );

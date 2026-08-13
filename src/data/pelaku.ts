@@ -35,6 +35,15 @@ export interface Pelaku {
   merek?: string[];
   sumber: string;
   sumberUrl: string;
+  /**
+   * Nama berkas logo resmi di `public/logo/`, mis. "bulog.svg".
+   *
+   * Sengaja kosong untuk semua entri: logo perusahaan adalah merek dagang
+   * terdaftar dan situs ini tidak berafiliasi dengan mereka, jadi berkasnya
+   * tidak ikut dibundel. Isi kolom ini hanya bila pemilik situs punya hak
+   * pakainya — komponen `CompanyLogo` otomatis beralih ke berkas itu.
+   */
+  logoFile?: string;
 }
 
 export const LABEL_JENIS: Record<JenisPelaku, string> = {

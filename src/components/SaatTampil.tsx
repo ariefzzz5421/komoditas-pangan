@@ -2,15 +2,22 @@
 
 import { useEffect, useRef } from 'react';
 
+/** Batas aman: kalau dalam waktu ini belum juga muncul, tampilkan paksa. */
+const JARING_PENGAMAN_MS = 1500;
+
 /**
  * Memunculkan isinya saat tergulir ke layar.
  *
- * Memakai IntersectionObserver, bukan pendengar scroll, supaya tidak
- * membebani utas utama. Pengamatnya dilepas setelah sekali muncul — efeknya
- * sambutan, bukan sesuatu yang berkedip tiap kali digulir bolak-balik.
+ * Memakai IntersectionObserver, bukan pendengar scroll, supaya tidak membebani
+ * utas utama. Pengamatnya dilepas setelah sekali muncul — efeknya sambutan,
+ * bukan sesuatu yang berkedip tiap kali digulir bolak-balik.
  *
- * Kalau JavaScript belum jalan, kelas `saat-tampil` menyembunyikan isinya, jadi
- * atribut `data-tampil` disetel juga sebagai jaring pengaman di bawah.
+ * Kelas `saat-tampil` menyembunyikan isi sampai atribut `data-tampil` dipasang,
+ * jadi ada dua jaring pengaman supaya isi tidak pernah tersembunyi permanen:
+ *   1. `<noscript>` di layout mengembalikan opacity bila JavaScript mati;
+ *   2. penghitung waktu di bawah memunculkan paksa bila pengamatnya tak kunjung
+ *      memicu — misalnya di peramban tanpa IntersectionObserver, atau saat
+ *      halaman dirender di lingkungan yang tidak menjalankan animasi.
  */
 export default function SaatTampil({
   children,
@@ -28,28 +35,34 @@ export default function SaatTampil({
     const el = ref.current;
     if (!el) return;
 
-    // Tanpa dukungan pengamat, tampilkan saja langsung.
-    if (typeof IntersectionObserver === 'undefined') {
+    const tampilkan = () => {
       el.dataset.tampil = 'ya';
-      return;
+    };
+
+    const pengaman = window.setTimeout(tampilkan, JARING_PENGAMAN_MS);
+
+    if (typeof IntersectionObserver === 'undefined') {
+      tampilkan();
+      return () => window.clearTimeout(pengaman);
     }
 
+    let tunda: number | undefined;
     const pengamat = new IntersectionObserver(
       (entri) => {
-        for (const e of entri) {
-          if (!e.isIntersecting) continue;
-          const t = window.setTimeout(() => {
-            el.dataset.tampil = 'ya';
-          }, jeda);
-          pengamat.disconnect();
-          return () => window.clearTimeout(t);
-        }
+        if (!entri.some((e) => e.isIntersecting)) return;
+        pengamat.disconnect();
+        tunda = window.setTimeout(tampilkan, jeda);
       },
       { rootMargin: '0px 0px -12% 0px', threshold: 0.05 },
     );
 
     pengamat.observe(el);
-    return () => pengamat.disconnect();
+
+    return () => {
+      pengamat.disconnect();
+      window.clearTimeout(pengaman);
+      if (tunda !== undefined) window.clearTimeout(tunda);
+    };
   }, [jeda]);
 
   return (

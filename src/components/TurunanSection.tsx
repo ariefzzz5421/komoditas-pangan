@@ -67,12 +67,12 @@ export default function TurunanSection() {
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {kelompok.map((k, ki) => (
             <div
               key={k.kategori}
               style={{ animationDelay: `${ki * 60}ms` }}
-              className="animasi-naik rounded-xl border border-neutral-200 p-3 dark:border-neutral-800"
+              className="animasi-naik h-full rounded-xl bg-neutral-50 p-3.5 dark:bg-neutral-800/40"
             >
               <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
                 <span
@@ -99,7 +99,7 @@ export default function TurunanSection() {
                           <span
                             key={m.nama}
                             title={`${m.nama} — ${m.perusahaan}`}
-                            className="rounded bg-neutral-100 px-1.5 py-0.5 text-[11px] font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                            className="rounded bg-white px-1.5 py-0.5 text-[11px] font-medium text-neutral-700 ring-1 ring-black/5 dark:bg-neutral-900 dark:text-neutral-300 dark:ring-white/10"
                           >
                             {m.nama}
                           </span>
